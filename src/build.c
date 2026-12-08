@@ -1,0 +1,77 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include <sys/stat.h>
+#include <sqlite3.h>
+#include "include/build.h"
+#include "include/error.h"
+
+int check_directory(const char *directory){
+    struct stat status;
+    return stat(directory, &status) == 0 && S_ISDIR(status.st_mode);
+}
+
+void create_build_directory(){
+    if(!check_directory("build")){
+        int build = mkdir("build", 0755);
+        if(build == 0){
+            success("Created build/ directory!");
+        }
+        else{
+            error("Could not create build/ directory.");
+            exit(EXIT_FAILURE);
+        }
+    }   
+
+    if(!check_directory("build/obj")){
+        int obj = mkdir("build/obj", 0755);
+        if(obj == 0){
+            success("Created obj/ directory!");
+        }
+        else{
+            error("Could not create obj/ directory.");
+            exit(EXIT_FAILURE);
+        }
+    }
+    if(!check_directory("build/bin")){
+        int bin = mkdir("build/bin", 0755);
+        if(bin == 0){
+            success("Created bin/ directory!");
+        }
+        else{
+            error("Could not create bin/ directory.");
+            exit(EXIT_FAILURE);
+        }
+    }
+
+    if(!check_directory("build/cache")){
+        int cache = mkdir("build/cache", 0755);
+        if(cache == 0){
+            success("Created cache/ directory!");
+        }
+        else{
+            error("Could not create cache/ directory.");
+            exit(EXIT_FAILURE);
+        }
+    }
+    // Create timestamps.txt files when it does not exist
+    FILE* file;
+    file = fopen("build/cache/timestamps.txt", "a");
+    if(file == NULL){
+        error("Could not open timestamps.txt.");
+        exit(EXIT_FAILURE);
+    }
+    fclose(file);
+    success("Created timestamps.txt!");
+
+    // Create file database
+    sqlite3 *db = NULL;
+    int result = sqlite3_open("build/cache/pitchfork.db", &db);
+    if(result != SQLITE_OK){
+        error("Cannot open databse.");
+        printf("[DB ERROR] %s\n", sqlite3_errmsg(db));
+        sqlite3_close(db);
+        exit(EXIT_FAILURE);
+    }
+    success("Created database succesfully!");
+    sqlite3_close(db);
+}
