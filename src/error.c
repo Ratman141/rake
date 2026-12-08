@@ -2,7 +2,7 @@
 #include "include/error.h"
 
 void error(const char *message){
-    fprintf(stderr, "[ERROR] %s \n", message);
+    fprintf(stderr, "[ERROR] %s\n", message);
     return;
 }
 void precise_error(const char *message, int argc, char *argv[]){
@@ -18,5 +18,5 @@ void warning(const char *message){
 }
 
 void success(const char *message){
-    fprintf(stderr, "[SUCCESS] %s", message);
+    fprintf(stderr, "[SUCCESS] %s\n", message);
 }

@@ -1,8 +1,8 @@
-#include <stdio.h>
-#include <string.h>
-#include "include/init.h"
+#include "include/command.h"
+#include "include/build.h"
 
-int main(int argc, char* argv[]){
-	if(argc > 1 && strcmp(argv[1], "init") == 0) lua_init();
+int main(int argc, char* argv[]) {
+	//command_parser(argc, argv);
+	create_build_directory();
 	return 0;
 }
