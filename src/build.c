@@ -22,16 +22,6 @@ void create_build_directory(){
         }
     }   
 
-    if(!check_directory("build/obj")){
-        int obj = mkdir("build/obj", 0755);
-        if(obj == 0){
-            success("Created obj/ directory!");
-        }
-        else{
-            error("Could not create obj/ directory.");
-            exit(EXIT_FAILURE);
-        }
-    }
     if(!check_directory("build/bin")){
         int bin = mkdir("build/bin", 0755);
         if(bin == 0){
@@ -50,6 +40,17 @@ void create_build_directory(){
         }
         else{
             error("Could not create cache/ directory.");
+            exit(EXIT_FAILURE);
+        }
+    }
+
+    if(!check_directory("build/cache/obj")){
+        int obj = mkdir("build/cache/obj", 0755);
+        if(obj == 0){
+            success("Created obj/ directory!");
+        }
+        else{
+            error("Could not create obj/ directory.");
             exit(EXIT_FAILURE);
         }
     }
