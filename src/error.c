@@ -25,7 +25,7 @@ void warning(const char *message, ...){
 void success(const char *message, ...){
     va_list args;
     va_start(args, message);
-    fprintf(stderr, "[WARNING] ");
+    fprintf(stderr, "[SUCCESS] ");
     vfprintf(stderr, message, args);
     va_end(args);
     fprintf(stderr, "\n");
