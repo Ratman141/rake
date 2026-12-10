@@ -1,22 +1,33 @@
 #include <stdio.h>
+#include <stdarg.h>
 #include "include/error.h"
 
-void error(const char *message){
-    fprintf(stderr, "[ERROR] %s\n", message);
+void error(const char *message, ...){
+    va_list args;
+    va_start(args, message);
+    fprintf(stderr, "[ERROR] ");
+    vfprintf(stderr, message, args);
+    va_end(args);
+    fprintf(stderr, "\n");
     return;
 }
-void precise_error(const char *message, int argc, char *argv[]){
-    fprintf(stderr, "[ERROR] %s: ", message);
-    for(int i = 0; i < argc; i++){
-        fprintf(stderr, "%s ", argv[i]);
-    }
+
+void warning(const char *message, ...){
+    va_list args;
+    va_start(args, message);
+    fprintf(stderr, "[WARNING] ");
+    vfprintf(stderr, message, args);
+    va_end(args);
     fprintf(stderr, "\n");
+    return;
 }
 
-void warning(const char *message){
-    fprintf(stderr, "[WARNING] %s\n", message);
-}
-
-void success(const char *message){
-    fprintf(stderr, "[SUCCESS] %s\n", message);
+void success(const char *message, ...){
+    va_list args;
+    va_start(args, message);
+    fprintf(stderr, "[WARNING] ");
+    vfprintf(stderr, message, args);
+    va_end(args);
+    fprintf(stderr, "\n");
+    return;
 }
