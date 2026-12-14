@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "include/error.h"
 #include "include/lua_parser.h"
 
 char lua_base[] = 
@@ -45,7 +46,7 @@ void lua_init() {
 	FILE* init;
 	init = fopen("build.config.lua", "w");
 	if(init == NULL) {
-		printf("[ERROR] File couldn't open.");
+		error("Could not open build.config.lua");
 	}
 	fputs(lua_base, init);
 	fclose(init);

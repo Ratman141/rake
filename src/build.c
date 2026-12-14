@@ -10,6 +10,17 @@ int check_directory(const char *directory){
     return stat(directory, &status) == 0 && S_ISDIR(status.st_mode);
 }
 
+// I kind of copied it from some tutorial website and know nothing about it.
+// Hopefully chatgpt is right that it's nothing to be worried about...
+static int callback(void *NotUsed, int argc, char **argv, char **col) {
+   int i;
+   for(i = 0; i<argc; i++) {
+      printf("%s = %s\n", col[i], argv[i] ? argv[i] : "NULL");
+   }
+   printf("\n");
+   return 0;
+}
+
 void create_build_directory(){
     if(!check_directory("build")){
         int build = mkdir("build", 0755);
@@ -74,5 +85,25 @@ void create_build_directory(){
         exit(EXIT_FAILURE);
     }
     success("Created database succesfully!");
+
+    const char* sql = "CREATE TABLE IF NOT EXISTS file_data("
+    "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,"
+    "path TEXT NOT NULL,"
+    "hash TEXT NOT NULL,"
+    "created_at INTEGER NOT NULL,"
+    "last_modification INTEGER NOT NULL,"
+    "obj_path TEXT NOT NULL,"
+    "compile_time INTEGER,"
+    "file_size INTEGER,"
+    "last_build_hash TEXT"
+    ")";
+    char* errmsg;
+    result = sqlite3_exec(db, sql, callback, NULL, &errmsg);
+
+    if(result != SQLITE_OK){
+        error("%s", errmsg);
+        sqlite3_free(errmsg);
+    }
+    success("Created table succesfully!");
     sqlite3_close(db);
 }

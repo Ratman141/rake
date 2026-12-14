@@ -1,11 +1,13 @@
 #ifndef COMMAND_H
 #define COMMAND_H
 
+#define FLAG_PRIMARY 0
+#define FLAG_SECONDARY 1
+#define FLAG_HELP 2
+
 enum Commands {
-    HELP,
-    VERSION,
-    INIT,
     BUILD,
+    INIT,
     CLEAR,
     REBUILD,
     RUN,
@@ -15,7 +17,6 @@ enum Commands {
     PROFILES,
     ADDONS,
     CONFIG,
-    INFO,
     DIAGNOSE,
     NONE
 };
@@ -32,17 +33,20 @@ enum Flags {
     F_HELP,
     F_TIME,
     F_VERBOSE,
+    F_PREVIEW,
     F_NONE
 };
 
 struct Command {
     enum Commands command;
     enum Addon addon;
-    enum Flags flag[2];
+    enum Flags flag[3];
 };
 extern struct Command command;
+extern char* which_help;
 
 void command_parser(int argc, char* argv[]);
+void arg_parser(int argc, char* argv[]);
 int check_flag(int argc, char *argv[], const char short_flag[], const char long_flag[]);
 int check_help(int argc, char *argv[]);
 
