@@ -84,18 +84,17 @@ void create_build_directory(){
         sqlite3_close(db);
         exit(EXIT_FAILURE);
     }
-    success("Created database succesfully!");
 
     const char* sql = "CREATE TABLE IF NOT EXISTS file_data("
     "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,"
-    "path TEXT NOT NULL,"
-    "hash TEXT NOT NULL,"
+    "path TEXT NOT NULL UNIQUE,"
+    "hash BLOB NOT NULL,"
     "created_at INTEGER NOT NULL,"
     "last_modification INTEGER NOT NULL,"
     "obj_path TEXT NOT NULL,"
     "compile_time INTEGER,"
     "file_size INTEGER,"
-    "last_build_hash TEXT"
+    "last_build_hash BLOB"
     ")";
     char* errmsg;
     result = sqlite3_exec(db, sql, callback, NULL, &errmsg);
@@ -104,6 +103,5 @@ void create_build_directory(){
         error("%s", errmsg);
         sqlite3_free(errmsg);
     }
-    success("Created table succesfully!");
     sqlite3_close(db);
 }
