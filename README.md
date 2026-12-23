@@ -1,0 +1,3 @@
+# RAKE - Build System
+| [![AI:R READ](https://img.shields.io/badge/AI-READ-grey?style=for-the-badge&logoSize=auto&labelColor=13171f)](https://0rwx.com) | AI:R I have used AI to help resolve major issues, particularly those related to SQLite3, Lua, and other dependencies. However, the majority of the code has been written by me. |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
