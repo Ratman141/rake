@@ -1,3 +1,7 @@
 build.config.lua
 README.md
-2026-11-13*
+MaybeUseful
+rake
+*.out
+build/
+archive/
